@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Kiosk Machine</title>    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>    <div id="app-container">        <div id="login-screen" class="screen active">
+            <div class="login-card">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                        </path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <h1>Welcome</h1>
+                <p>Enter your ID to access supplies</p>
+                <div class="input-group">
+                    <input type="text" id="user-id-input" placeholder="e.g: 202680435" autocomplete="off">
+                    <button id="login-btn">Start</button>
+                </div>
+                <div id="login-error" class="error-msg">Please enter a valid ID</div>
+            </div>
+        </div>        <div id="kiosk-screen" class="screen">            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Categories</h2>
+                </div>
+                <ul id="category-list" class="category-list">                </ul>
+                <div class="sidebar-footer">
+                    <button id="logout-btn" class="btn-secondary">Log Out</button>
+                </div>
+            </aside>            <main class="main-content">
+                <div class="content-header">
+                    <h2 id="current-category-title">All Supplies</h2>
+                    <div class="user-badge">
+                        <span id="display-user-id">User ID</span>
+                    </div>
+                </div>
+                <div id="product-grid" class="product-grid">                </div>
+            </main>            <aside class="cart-panel">
+                <div class="cart-header">
+                    <h2>Your Items</h2>
+                    <span id="cart-count" class="badge">0</span>
+                </div>
+                <div id="cart-items" class="cart-items">                    <div class="empty-cart-msg">No items selected</div>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total-row">
+                        <span>Total Items:</span>
+                        <span id="cart-total-qty">0</span>
+                    </div>
+                    <div class="cart-total-row">
+                        <span>Total Price:</span>
+                        <span id="cart-total-price">₱0.00</span>
+                    </div>
+                    <button id="checkout-btn" class="btn-primary" disabled>Complete Transaction</button>
+                    <div id="checkout-status"></div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
